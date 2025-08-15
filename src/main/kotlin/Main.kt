@@ -20,7 +20,7 @@ fun main() {
         )
 
         println("enter your choice:")
-        when (readln()?.toIntOrNull()) {
+        when (readln().toIntOrNull()) {
             1 -> {
                 println("enter task title")
                 val title = readLine()?.trim()
@@ -40,7 +40,7 @@ fun main() {
                 } else {
                     taskList.forEachIndexed { i, task ->
                         val status = if (task.isDone) "✅" else "❌"
-                        println("[$i] $status ${task.title}")
+                        println("$i $status ${task.title}")
                     }
                     println()
                 }
@@ -48,6 +48,9 @@ fun main() {
 
             3 -> {
                 println("\n enter task number to mark it as done:")
+                taskList.forEachIndexed { i, task ->
+                    println("$i ${task.title}")
+                }
                 val index = readln()?.toIntOrNull()
                 if (index != null && index in taskList.indices) {
                     taskList[index].isDone = true
